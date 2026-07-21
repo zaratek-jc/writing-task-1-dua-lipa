@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colegio San Ignacio - Sixth Grades Writing Task</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --oxford-blue: #002147;
+            --gold: #C49A45;
+            --gold-light: #F4EFE3;
+            --text-dark: #2C3E50;
+            --text-light: #64748B;
+            --bg-light: #F8FAFC;
+            --white: #FFFFFF;
+            --success: #10B981;
+            --border-color: #E2E8F0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        /* Header Style */
+        header {
+            background-color: var(--oxford-blue);
+            color: var(--white);
+            text-align: center;
+            padding: 2.5rem 1rem;
+            border-bottom: 5px solid var(--gold);
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: var(--gold);
+            font-weight: 500;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--gold);
+            color: var(--oxford-blue);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-top: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        /* Container */
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Progress Bar */
+        .sticky-progress {
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            padding: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--oxford-blue);
+        }
+
+        .progress-bar-bg {
+            background-color: var(--border-color);
+            height: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            background: linear-gradient(90deg, var(--oxford-blue), var(--gold));
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        /* Card Layout Layout */
+        .card {
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            color: var(--oxford-blue);
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 2px solid var(--gold-light);
+            padding-bottom: 0.5rem;
+        }
+
+        /* Student Metadata Form Dropdowns */
+        .student-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .student-info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 0.25rem;
+        }
+
+        .form-control {
+            padding: 0.65rem 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            background-color: var(--white);
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--oxford-blue);
+        }
+
+        .form-control:disabled {
+            background-color: var(--bg-light);
+            color: var(--text-light);
+            cursor: not-allowed;
+        }
+
+        /* Reading Section Display Box */
+        .reading-box {
+            background-color: var(--gold-light);
+            border-left: 5px solid var(--gold);
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .reading-box h3 {
+            text-align: center;
+            font-size: 1.4rem;
+            color: var(--oxford-blue);
+            margin-bottom: 1.25rem;
+        }
+
+        .reading-box p {
+            margin-bottom: 1rem;
+            text-align: justify;
+            font-size: 1.05rem;
+        }
+
+        .reading-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Question Layout Blocks */
+        .question-row {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .question-row:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: var(--oxford-blue);
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .writing-textarea {
+            width: 100%;
+            min-height: 85px;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: vertical;
+            transition: all 0.2s;
+        }
+
+        .writing-textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(196, 154, 69, 0.15);
+        }
+
+        /* Checklist Items */
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            margin-top: 0.3rem;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--oxford-blue);
+        }
+
+        /* Button Bar Layout */
+        .action-bar {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: var(--oxford-blue);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #003366;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background-color: var(--gold);
+            color: var(--oxford-blue);
+        }
+
+        .btn-secondary:hover {
+            background-color: #d6ab4e;
+            transform: translateY(-1px);
+        }
+
+        /* Print Layout Rules */
+        @media print {
+            body {
+                background-color: var(--white);
+                padding-bottom: 0;
+            }
+            .sticky-progress, .action-bar {
+                display: none !important;
+            }
+            .card {
+                box-shadow: none;
+                border: none;
+                padding: 1rem 0;
+                margin-bottom: 1rem;
+                page-break-inside: avoid;
+            }
+            header {
+                border-bottom: 2px solid var(--oxford-blue);
+                background-color: transparent !important;
+                color: var(--oxford-blue) !important;
+                padding: 1rem 0;
+            }
+            header h1, header p {
+                color: var(--oxford-blue) !important;
+            }
+            .reading-box {
+                background-color: transparent;
+                border: 1px solid var(--border-color);
+            }
+            .writing-textarea {
+                border-bottom: 1px solid #000;
+                border-top: none;
+                border-left: none;
+                border-right: none;
+                border-radius: 0;
+                background-color: transparent;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Colegio San Ignacio</h1>
+        <p>Sixth Grades Writing Task</p>
+        <span class="badge">Digital Activity Box</span>
+    </header>
+
+    <div class="container">
+        
+        <!-- Live Completion Meter -->
+        <div class="sticky-progress">
+            <div class="progress-info">
+                <span>Task Completion Progress</span>
+                <span id="progress-text">0%</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progress-bar"></div>
+            </div>
+        </div>
+
+        <!-- Student Meta Segment -->
+        <div class="card">
+            <div class="card-title">
+                 Student Information
+            </div>
+            <div class="student-info-grid">
+                <div class="form-group">
+                    <label for="student-class">Select your class</label>
+                    <select id="student-class" class="form-control tracker">
+                        <option value="">-- Select Class --</option>
+                        <option value="6th grade A">6th grade A</option>
+                        <option value="6th grade B">6th grade B</option>
+                        <option value="6th grade C">6th grade C</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="student-name">Select your name</label>
+                    <select id="student-name" class="form-control tracker" disabled>
+                        <option value="">-- First select a class --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="task-date">Date</label>
+                    <input type="date" id="task-date" class="form-control tracker">
+                </div>
+            </div>
+        </div>
+
+        <!-- Reading Source Text Block -->
+        <div class="card">
+            <div class="card-title">
+                 Reading Passage
+            </div>
+            <div class="reading-box">
+                <h3>DUA LIPA: From Teen Dream to Pop Queen</h3>
+                <p>Pop star Dua Lipa <strong>was born on August 22, 1995</strong>, in London, England, to Kosovar Albanian parents. When <strong>she was 11</strong>, her family <strong>moved</strong> to Pristina, Kosovo. There, she <strong>learned</strong> to speak Albanian and <strong>studied</strong> the cello.</p>
+                <p>However, as she <strong>grew older</strong>, <strong>she didn’t like</strong> the restrictive environment and the limited opportunities for her musical ambitions. Feeling tired by the rigid schooling and traditional expectations, she <strong>convinced her parents</strong> to let her move back to London alone at age 15 to chase her dreams. Growing up surrounded by his music, as well as the sounds of artists like David Bowie and Christina Aguilera, <strong>inspired her to pursue a professional</strong> career in music.</p>
+                <p>Her biggest inspiration <strong>was</strong> her father, Dukagjin Lipa, who <strong>was the lead singer</strong> of a popular Kosovar rock band. Back in London, Dua <strong>started her music journey</strong> by posting cover songs on YouTube. To support herself, <strong>she also worked</strong> as a model. Her online videos eventually <strong>caught the attention</strong> of a music manager, leading to her signing with Warner Bros. Records in 2014. This <strong>marked the beginning</strong> of her successful transition from a teenage YouTube singer to a global pop superstar.</p>
+            </div>
+        </div>
+
+        <!-- Task Writing Prompts -->
+        <div class="card">
+            <div class="card-title">
+                ✍️ Reading Comprehension Questions
+            </div>
+            <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 1.5rem;">
+                Instructions:  Read the passage carefully and answer the questions below using complete sentences in the past tense.Step 1: Download your task. Step 2: Upload it to Classroom.  
+            </p>
+            
+            <div id="questions-container">
+                <!-- Question 1 -->
+                <div class="question-row">
+                    <label class="question-text" for="q1">1. When was Dua Lipa born?</label>
+                    <textarea id="q1" class="writing-textarea tracker" placeholder="Type your answer here..."></textarea>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="question-row">
+                    <label class="question-text" for="q2">2. Where did she move with her family when she was 11 years old?</label>
+                    <textarea id="q2" class="writing-textarea tracker" placeholder="Type your answer here..."></textarea>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="question-row">
+                    <label class="question-text" for="q3">3. What did she learn to do while she lived in Kosovo?</label>
+                    <textarea id="q3" class="writing-textarea tracker" placeholder="Type your answer here..."></textarea>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="question-row">
+                    <label class="question-text" for="q4">4. How old was Dua Lipa when she returned to London to follow her dream?</label>
+                    <textarea id="q4" class="writing-textarea tracker" placeholder="Type your answer here..."></textarea>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="question-row">
+                    <label class="question-text" for="q5">5. Who inspired her to become a musician?</label>
+                    <textarea id="q5" class="writing-textarea tracker" placeholder="Type your answer here..."></textarea>
+                </div>
+
+                <!-- Question 6 -->
+                <div class="question-row">
+                    <label class="question-text" for="q6">6. What did her father do in Kosovo?</label>
+                    <textarea id="q6" class="writing-textarea tracker" placeholder="Type your answer here..."></textarea>
+                </div>
+
+                <!-- Question 7 -->
+                <div class="question-row">
+                    <label class="question-text" for="q7">7. What did Dua post on YouTube when she lived in London?</label>
+                    <textarea id="q7" class="writing-textarea tracker" placeholder="Type your answer here..."></textarea>
+                </div>
+
+                <!-- Question 8 -->
+                <div class="question-row">
+                    <label class="question-text" for="q8">8. When did she sign a contract with Warner Bros Records?</label>
+                    <textarea id="q8" class="writing-textarea tracker" placeholder="Type your answer here..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Verification Checklist -->
+        <div class="card">
+            <div class="card-title">
+                 Grammar Editing Checklist
+            </div>
+            <label class="checklist-item">
+                <input type="checkbox" class="tracker">
+                <span>I started every sentence with a capital letter.</span>
+            </label>
+            <label class="checklist-item">
+                <input type="checkbox" class="tracker">
+                <span>I ended every sentence with a period/full stop (.).</span>
+            </label>
+            <label class="checklist-item">
+                <input type="checkbox" class="tracker">
+                <span>I verified that the regular and irregular verbs are correctly used in the past tense format.</span>
+            </label>
+            <label class="checklist-item">
+                <input type="checkbox" class="tracker">
+                <span>My spelling matches the proper names and text elements provided in the reading sample.</span>
+            </label>
+        </div>
+
+        <!-- Interface Button Bar -->
+        <div class="action-bar">
+            <button onclick="downloadReport()" class="btn btn-secondary">
+                💾 Download Writing Report (.docx)
+            </button>
+            <button onclick="window.print()" class="btn btn-primary">
+                🖨️ Print or Save as PDF
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Interface Controller Engine Logic -->
+    <script>
+        // Rosters Object Data Setup
+        const classRosters = {
+            "6th grade A": [
+                "ARELLANO CORTÉS VALENTÍN ALONSO", "BUSTOS QUEZADA FELIPE ALONSO",
+                "CALDERÓN LEZCANO ISIDORA MARTINA", "CARO ORELLANA AGUSTINA ANTONIA", "CÉSPEDES SÁNCHEZ JOSEFINA IGNACIA",
+                "DÍAZ GUTIÉRREZ TOMÁS ALONSO", "DÍAZ MEDEL VIOLETA EMILIANA",
+                "DÍAZ TORO ALBERTO ALEJANDRO", "ESCOBEDO DE LA FUENTE VALENTINA ANDREA", "GILCHRIST VALDÉS ALEXANDER NEDJELJKO",
+                "GÓMEZ GALLARDO TERESITA EMILIA", "GÓMEZ ZÚÑIGA JOSÉ IGNACIO", "GUERRERO MORENO GABRIEL",
+                "GUTIÉRREZ PACHECO ANTONIA CAROLINA", "GUZMÁN MINA CATALINA PAZ", "GUZMÁN ZAMORA JOSÉ TOMÁS",
+                "HONTAVILLA ROGAZY CATALINA FERNANDA", "MANRÍQUEZ CATALÁN MARIANA IGNACIA", "OJEDA ESTEVEZ VICTORIA ANTONELLA",
+                "OPAZO CABEZAS EMILIA ALOISE", "OSORIO BERRIOS GASTÓN ALONSO VITAL", "PEÑAS SOTO SANTIAGO RAFAEL",
+                "PINTO CASTRO MATEO IGNACIO", "POZO URETA CRISTÓBAL VALENTÍN", "PRADENA PEREDO ANTONIA HELENA",
+                "RAMÍREZ ESPINOZA DIEGO JOAQUÍN", "RIVEROS ALVAREZ FRANCISCA ANDREA", "RODRÍGUEZ MERCADO GUSTAVO VENTURA",
+                "VALENZUELA CANALES MARTINA PASCALE", "VÁSQUEZ CONTRERAS MARÍA FERNANDA", "VERA RUIZ MATILDE IGNACIA",
+                "VILLAR RAULD NICOLÁS AGUSTÍN", "VILLEGAS LLANCO JUAN IGNACIO", "YÁÑEZ ESPINOZA DIEGO ANTONIO"
+            ],
+            "6th grade B": [
+                "ARAVENA RUZ VICENTE ALEJANDRO", "ARÍSTEGUI PARRAGUEZ PASCALE AURORA", "BLANCO VERA GABRIEL ADOLFO",
+                "BRITO JOFRÉ EMILIA JOSEFINA", "BRUNET CUELLAR SEBASTIÁN ARIEL", "CERPA CARRILLO EMILIA JESÚS",
+                "FUENZALIDA PARRA VIOLETA", "GONZÁLEZ VERGARA IGNACIO ANTONIO", "GORNALL ALARCON RAYEN ELUNEY",
+                "LABRAÑA BARRERA AMANDA LOURDES", "LEÓN DÁVILA TOMÁS IGNACIO", "LEÓN SAAVEDRA NICOLE VICTORIA",
+                "LILLO SALDAÑA FRANCISCA SOFÍA", "LOYOLA HERRERA JOSEFA IGNACIA", "MAHNCKE MONSALVE IGNACIO ANTONIO",
+                "MALDONADO SEGOVIA SANTIAGO AGUSTÍN", "MENA BRAVO RAÚL ALBERTO", "MORENO BRACAMONTE MARCO ALEJANDRO",
+                "MOYA MADERO JOSEFINA EMILIA", "NOVA ACEVEDO MARTINA IGNACIA", "OLIVARES CATRO JOSEFINA PAZ",
+                "ORTIZ DONOSO SIMONA IGNACIA", "PÉREZ GONZÁLEZ ALONSO SEBASTIÁN", "POVEDA SERRANO PABLO SALVADOR",
+                "RAMÍREZ LÓPEZ JOSÉ MIGUEL", "REBOLLO FUENTES BENJAMÍN IGNACIO", "RIESCO MENDOZA TOMAS FELIPE",
+                "RUBIO ROSAS JULIÁN ALEJANDRO", "SMOK RODRÍGUEZ LAURA VICTORIA", "SOTO GONZÁLEZ JOSEFA IGNACIA",
+                "VENEGAS ARANCIBIA DIEGO TOMÁS", "VERDEJO GALLEGUILLOS BENJAMÍN TOMÁS ANTONIO", "VIDAL TORRES GONZALO ANTONIO",
+                "VILLALOBOS GUEVARA JULIÁN ERNESTO", "YÁÑEZ LÓPEZ FERNANDA SOFÍA", "VILLAGRA ALARCÓN ANITA CAROLINA"
+            ],
+            "6th grade C": [
+                "ABURTO ROMERO PABLO IGNACIO", "ACEVEDO GARRIDO ANAHÍ", "APIOLAZA SCACCHI TOMÁS ANDRÉS",
+                "ARBURO LEÓN BRUNO AUGUSTO", "BAHAMONDES CÁCERES CAMILA MAGDALENA", "CABAÑAS GUIMPERT DAMIÁN",
+                "CÁCERES MUÑOZ LAURA SOFÍA", "CALDERÓN ZAMORA FACUNDO", "CORREA PIÑA RENATA IGNACIA",
+                "CUEVAS VIVALLO AMANDA SOFÍA", "DELGADO OLIVA CATALINA HELENA", "DÍAZ ARAGÓN GONZALO ANDRÉS",
+                "DÍAZ PÉREZ ROCÍO VICTORIA", "FAJARDO GALLEGOS SEBASTIÁN IGNACIO", "LABRA MERIÑO SEBASTIÁN GABRIEL",
+                "MARCHANT CARRANCIO PÍA CAROLINA", "MARCHANT ESCANDOR ISABELLA", "MOLINEAUX CEPEDA LEONOR VIOLETA",
+                "MUÑOZ NORAMBUENA JOAQUÍN EDUARDO", "OLIVA RODRÍGUEZ MARTINA BELÉN", "OLIVARES CASTILLO FRANCISCA FERNANDA",
+                "OLIVARES SÁNCHEZ RAÚL ALONSO", "PEÑA MARTÍN CAROLINA", "REYGADAS MUÑOZ MÁXIMO VALENTINO",
+                "RIFFO FERNÁNDEZ VALENTÍN", "RODRÍGUEZ YÁÑEZ BEATRIZ AMALIA", "RUIZ URZÚA CLEMENTE ALONSO",
+                "RUTHERFORD RUTHERFORD MARÍA GRACIA", "SALINAS ZAMORANO VICENTE RAFAEL", "SILVA MANRÍQUEZ GASPAR SALVADOR",
+                "TRUJILLO PINTO ALONSO ANDRÉS", "URZÚA LAROZE FRANCISCO JAVIER", "VARGAS URRUTIA AMANDA IGNACIA",
+                "VALIENTE NÚÑEZ MARÍA PAZ", "VELASCO BARCELÓ GASPAR ANTÜ", "WALKER TORRES SALVADOR",
+                "ZÚÑIGA ARAVENA JOAQUÍN ALONSO"
+            ]
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const classSelect = document.getElementById('student-class');
+            const nameSelect = document.getElementById('student-name');
+            const trackableElements = document.querySelectorAll('.tracker');
+            
+            // Cascading Dropdown Handler Logic
+            classSelect.addEventListener('change', function() {
+                const selectedClass = this.value;
+                nameSelect.innerHTML = ''; 
+                
+                if (selectedClass === '') {
+                    nameSelect.disabled = true;
+                    const defaultOpt = document.createElement('option');
+                    defaultOpt.value = '';
+                    defaultOpt.textContent = '-- First select a class --';
+                    nameSelect.appendChild(defaultOpt);
+                } else {
+                    nameSelect.disabled = false;
+                    const initialOpt = document.createElement('option');
+                    initialOpt.value = '';
+                    initialOpt.textContent = '-- Select Name --';
+                    nameSelect.appendChild(initialOpt);
+                    
+                    classRosters[selectedClass].forEach(studentName => {
+                        const opt = document.createElement('option');
+                        opt.value = studentName;
+                        opt.textContent = studentName;
+                        nameSelect.appendChild(opt);
+                    });
+                }
+                updateProgressBar();
+            });
+
+            // Metrics calculation logic
+            function updateProgressBar() {
+                let completedCount = 0;
+                
+                trackableElements.forEach(element => {
+                    if (element.type === 'checkbox') {
+                        if (element.checked) completedCount++;
+                    } else {
+                        if (element.value.trim() !== '') completedCount++;
+                    }
+                });
+                
+                const overallPercentage = Math.round((completedCount / trackableElements.length) * 100);
+                
+                const progressFill = document.getElementById('progress-bar');
+                const progressText = document.getElementById('progress-text');
+                
+                progressFill.style.width = `${overallPercentage}%`;
+                progressText.innerText = `${overallPercentage}%`;
+            }
+
+            trackableElements.forEach(element => {
+                element.addEventListener('input', updateProgressBar);
+                element.addEventListener('change', updateProgressBar);
+            });
+            
+            // Automate Current System Date
+            const dateInput = document.getElementById('task-date');
+            if(dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.value = today;
+                updateProgressBar();
+            }
+        });
+
+        // Dynamic Document Generator Engine (Downloads directly as a MS Word compatible file)
+        function downloadReport() {
+            const studentClass = document.getElementById('student-class').value || 'Not selected';
+            const studentName = document.getElementById('student-name').value || 'Not selected';
+            const taskDate = document.getElementById('task-date').value || '';
+            
+            const q1 = document.getElementById('q1').value || '__________________________________';
+            const q2 = document.getElementById('q2').value || '__________________________________';
+            const q3 = document.getElementById('q3').value || '__________________________________';
+            const q4 = document.getElementById('q4').value || '__________________________________';
+            const q5 = document.getElementById('q5').value || '__________________________________';
+            const q6 = document.getElementById('q6').value || '__________________________________';
+            const q7 = document.getElementById('q7').value || '__________________________________';
+            const q8 = document.getElementById('q8').value || '__________________________________';
+
+            const checkboxes = document.querySelectorAll('.checklist-item input[type="checkbox"]');
+            const cb1 = checkboxes[0].checked ? '[X]' : '[ ]';
+            const cb2 = checkboxes[1].checked ? '[X]' : '[ ]';
+            const cb3 = checkboxes[2].checked ? '[X]' : '[ ]';
+            const cb4 = checkboxes[3].checked ? '[X]' : '[ ]';
+
+            // Document Template Generation
+            const docHeader = `
+            <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+            <head>
+            <title>Writing Report 1</title>
+            <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->
+            <style>
+                body { font-family: 'Arial', sans-serif; line-height: 1.6; color: #2C3E50; }
+                .header { text-align: center; margin-bottom: 25px; border-bottom: 3px solid #002147; padding-bottom: 10px; }
+                .school-title { font-size: 20pt; font-weight: bold; color: #002147; margin: 0; text-transform: uppercase; }
+                .report-title { font-size: 14pt; font-weight: bold; color: #C49A45; margin: 5px 0 0 0; }
+                .meta-table { width: 100%; margin-bottom: 30px; border-collapse: collapse; }
+                .meta-table td { padding: 6px; font-size: 11pt; vertical-align: middle; }
+                .section-title { font-size: 13pt; font-weight: bold; color: #002147; border-bottom: 2px solid #C49A45; padding-bottom: 3px; margin-top: 25px; margin-bottom: 15px; }
+                .question { font-weight: bold; font-size: 11pt; margin-top: 15px; color: #002147; }
+                .answer { font-size: 11pt; margin-bottom: 20px; padding: 10px; background-color: #F8FAFC; border-left: 3px solid #C49A45; font-style: italic; }
+                .checklist { font-size: 11pt; margin-bottom: 25px; list-style-type: none; padding-left: 0; }
+                .checklist li { margin-bottom: 8px; font-family: monospace; }
+                .checklist li span { font-family: 'Arial', sans-serif; margin-left: 10px; }
+                .evaluation-box { border: 2px solid #002147; padding: 15px; margin-top: 35px; background-color: #F4EFE3; }
+                .reference-box { border: 1px dashed #BFDBFE; padding: 15px; margin-top: 35px; background-color: #EFF6FF; }
+                .reference-title { font-weight: bold; color: #1E40AF; margin-bottom: 12px; font-size: 11pt; }
+                .ref-item { font-size: 10pt; margin-bottom: 6px; color: #1E3A8A; }
+            </style>
+            </head>
+            <body>
+                <div class="header">
+                    <p class="school-title">COLEGIO SAN IGNACIO</p>
+                    <p class="report-title">Writing Report 1</p>
+                </div>
+                
+                <table class="meta-table">
+                    <tr>
+                        <td style="width: 12%;"><strong>Name:</strong></td>
+                        <td style="border-bottom: 1px solid #2C3E50; font-weight: bold;">${studentName}</td>
+                        <td style="width: 10%; padding-left: 15px;"><strong>Class:</strong></td>
+                        <td style="border-bottom: 1px solid #2C3E50; width: 25%;">${studentClass}</td>
+                        <td style="width: 8%; padding-left: 15px;"><strong>Date:</strong></td>
+                        <td style="border-bottom: 1px solid #2C3E50; width: 20%;">${taskDate}</td>
+                    </tr>
+                </table>
+
+                <div class="section-title">✍️ STUDENT COMPREHENSION WORKSPACE</div>
+                
+                <p class="question">1. When was Dua Lipa born?</p>
+                <p class="answer">${q1.replace(/\n/g, '<br>')}</p>
+
+                <p class="question">2. Where did she move with her family when she was 11 years old?</p>
+                <p class="answer">${q2.replace(/\n/g, '<br>')}</p>
+
+                <p class="question">3. What did she learn to do while she lived in Kosovo?</p>
+                <p class="answer">${q3.replace(/\n/g, '<br>')}</p>
+
+                <p class="question">4. How old was Dua Lipa when she returned to London to follow her dream?</p>
+                <p class="answer">${q4.replace(/\n/g, '<br>')}</p>
+
+                <p class="question">5. Who inspired her to become a musician?</p>
+                <p class="answer">${q5.replace(/\n/g, '<br>')}</p>
+
+                <p class="question">6. What did her father do in Kosovo?</p>
+                <p class="answer">${q6.replace(/\n/g, '<br>')}</p>
+
+                <p class="question">7. What did Dua post on YouTube when she lived in London?</p>
+                <p class="answer">${q7.replace(/\n/g, '<br>')}</p>
+
+                <p class="question">8. When did she sign a contract with Warner Bros Records?</p>
+                <p class="answer">${q8.replace(/\n/g, '<br>')}</p>
+
+                <div class="section-title">✅ SELF-EDITING GRAMMAR CHECKLIST</div>
+                <ul class="checklist">
+                    <li>${cb1} <span>I started every sentence with a capital letter.</span></li>
+                    <li>${cb2} <span>I ended every sentence with a period/full stop (.).</span></li>
+                    <li>${cb3} <span>I verified that the regular and irregular verbs are correctly used in the past tense format.</span></li>
+                    <li>${cb4} <span>My spelling matches the proper names and text elements provided in the reading sample.</span></li>
+                </ul>
+
+                <div class="reference-box">
+                    <div class="reference-title">🔍 EXPECTED PAST TENSE ANSWERS (FOR STUDENT REFERENCE)</div>
+                    <p class="ref-item"><strong>Q1:</strong> She was born on August 22, 1995.</p>
+                    <p class="ref-item"><strong>Q2:</strong> She moved to Pristina, Kosovo.</p>
+                    <p class="ref-item"><strong>Q3:</strong> She learned the Albanian language and how to play the cello.</p>
+                    <p class="ref-item"><strong>Q4:</strong> She was 15 years old.</p>
+                    <p class="ref-item"><strong>Q5:</strong> Artists like David Bowie and Christina Aguilera inspired her.</p>
+                    <p class="ref-item"><strong>Q6:</strong> Her father was a rock band singer. / Her father sang in a rock band.</p>
+                    <p class="ref-item"><strong>Q7:</strong> She posted cover songs on YouTube.</p>
+                    <p class="ref-item"><strong>Q8:</strong> She signed with Warner Bros Records in 2014.</p>
+                </div>
+
+                <div class="evaluation-box">
+                    <p style="margin: 0; font-size: 12pt; color: #002147;"><strong>🍎 TEACHER EVALUATION BOX</strong></p>
+                    <p style="margin-top: 15px; margin-bottom: 5px;"><strong>Teacher Feedback Notes:</strong></p>
+                    <p style="border-bottom: 1px dotted #2C3E50; margin-top: 20px;">&nbsp;</p>
+                    <p style="border-bottom: 1px dotted #2C3E50; margin-top: 20px;">&nbsp;</p>
+                    <p style="margin-top: 20px; margin-bottom: 0;"><strong>Final Assessment Score:</strong> ______ / 10</p>
+                </div>
+            </body>
+            </html>
+            `;
+
+            // Convert raw format payload structure
+            const blob = new Blob(['\ufeff' + docHeader], {
+                type: 'application/msword'
+            });
+            
+            const url = URL.createObjectURL(blob);
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.href = url;
+            
+            // Generate customized file identity
+            const formattedName = studentName.replace(/[^a-zA-Z0-9]/g, "_");
+            const classIdentity = studentClass.replace(/ /g, "_");
+            downloadAnchor.download = `Writing_Report_1_${classIdentity}_${formattedName}.doc`;
+            
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            document.body.removeChild(downloadAnchor);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
